@@ -445,7 +445,7 @@ function refreshTable() {
     });
     return el('tr', { class: checked ? 'row--sel' : '' }, [
       el('td', { class: 'col-check' }, cb),
-      el('td', {}, String(fieldValue(row, 'nom') || '—')),
+      el('td', { class: 'cell-name', dir: 'auto' }, String(fieldValue(row, 'nom') || '—')),
       el('td', {}, String(fieldValue(row, 'numAbonne') || '')),
       el('td', {}, String(fieldValue(row, 'numFacture') || '')),
       el('td', { class: 'num' }, formatAmount(parseAmount(fieldValue(row, 'montant')))),

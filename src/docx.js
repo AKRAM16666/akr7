@@ -36,6 +36,17 @@ function ar(text, opts = {}) {
   return new TextRun({ text, font: FONT, rightToLeft: true, ...opts });
 }
 
+// Détecte la présence de caractères arabes.
+function hasArabic(text) {
+  return /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(String(text));
+}
+
+// Rend une valeur saisie (ex. nom) en respectant son sens d'écriture :
+// arabe -> droite à gauche, latin -> gauche à droite.
+function value(text, opts = {}) {
+  return hasArabic(text) ? ar(text, opts) : fr(text, opts);
+}
+
 // En-tête de page : logo ADE + raison sociale.
 function buildHeader(logoData) {
   return new Header({
@@ -70,7 +81,7 @@ function buildHeader(logoData) {
   });
 }
 
-function detailRow(label, value) {
+function detailRow(label, val) {
   return new TableRow({
     children: [
       new TableCell({
@@ -81,7 +92,7 @@ function detailRow(label, value) {
       new TableCell({
         width: { size: 65, type: WidthType.PERCENTAGE },
         verticalAlign: VerticalAlign.CENTER,
-        children: [new Paragraph({ children: [fr(value, { size: 20 })] })],
+        children: [new Paragraph({ children: [value(val, { size: 20 })] })],
       }),
     ],
   });
@@ -125,7 +136,7 @@ function buildAvis(record, dateStr) {
       spacing: { after: 60 },
       children: [
         fr("À l'attention de : ", { bold: true, size: 22 }),
-        fr(nom, { size: 22 }),
+        value(nom, { size: 22 }),
       ],
     })
   );

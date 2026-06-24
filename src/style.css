@@ -315,6 +315,10 @@ body {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+.data-table .cell-name {
+  text-align: start;
+  unicode-bidi: plaintext;
+}
 .col-check {
   width: 40px;
   text-align: center;
